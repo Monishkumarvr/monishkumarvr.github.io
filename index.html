@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monish Kumar V R: vision and edge AI for foundries</title>
-<meta name="description" content="Monish Kumar V R builds computer vision, edge AI and optimization systems for foundries. Metallurgist first; Principal Engineer, AI at NowPurchase.">
+<meta name="description" content="Monish Kumar V R builds computer vision, edge AI, agent and optimization systems for foundries. Metallurgist first; Principal Engineer, AI at NowPurchase.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Monish Kumar V R">
 <meta property="og:description" content="I build vision and edge AI for foundries.">
@@ -23,7 +23,7 @@
   <header class="top">
     <a class="top__name" href="#main">Monish Kumar V R</a>
     <nav aria-label="On this page">
-      <ul><li><a href="#notes">Notes</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#papers">Papers</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="#notes">Notes</a></li><li><a href="#skills">Skills</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#papers">Papers</a></li><li><a href="#contact">Contact</a></li></ul>
     </nav>
   </header>
 
@@ -32,6 +32,7 @@
       <h1 id="name">Monish Kumar V R</h1>
       <p class="line">I build vision and edge AI for foundries.</p>
       <p class="about">I’m a metallurgist first. I spent a year on a forging shop floor at Bharat Forge before I trained a single model, and since 2021 I’ve been Principal Engineer, AI at NowPurchase, where the systems I build run on live melt shops every shift. The process sets the design; the model comes second.</p>
+      <p class="about">I also work with AI coding agents every day, and build the tools around them: MCP servers, reusable skills, and an index of my own agent history.</p>
     </section>
 
     <figure class="bench wide">
@@ -45,10 +46,10 @@
       <div class="col">
         <span class="label" id="now-h">Now</span>
         <ul class="list">
-          <li><b>Foundry world models.</b> Learning process dynamics from plant video.</li>
-          <li><b>VLM audit layers.</b> Vision-language models that judge a detector’s output.</li>
-          <li><b>Detectors and segmentation.</b> RF-DETR against YOLO; SAM2 and MobileSAM on plant scenes.</li>
-          <li><b>Self-supervised and distilled.</b> V-JEPA for process features; YOLO to MobileNet for small devices.</li>
+          <li><b>Video foundation models.</b> V-JEPA 2.1, VideoMAE and DINOv3 on plant video, judged by a harness whose pass and kill thresholds are fixed before any result.</li>
+          <li><b>Open-vocabulary detection.</b> YOLO-World, YOLOE and SAM 3.1 with “concept card” prompts on industrial footage.</li>
+          <li><b>Small detectors for small devices.</b> A compact custom detector, and distilling big models down for the edge.</li>
+          <li><b>Writing.</b> A paper on AI on the casting line, for AFS 2027.</li>
         </ul>
       </div>
     </section>
@@ -62,44 +63,66 @@
       <div class="wide" style="margin-top:32px">
       <article class="note" id="note-vision">
         <h3>Melt-shop events from camera video</h3>
-        <p class="tag">computer vision · edge · production</p>
+        <p class="tag">computer vision · DeepStream · Jetson</p>
         <ol class="steps" aria-label="Camera to detection, tracking, debounce and a logged event with its clip"><li><span>camera</span></li><li><span>detect</span></li><li><span>track</span></li><li class="hot"><span>debounce</span></li><li><span>event + clip</span></li></ol>
+        <figure class="bench bench--note">
+          <div class="bench__frame"><iframe data-lazy="figure/furnace.html" title="An induction furnace on its tilt frame, a ladle, a worker with a skimmer, and a camera on a pole wired to an edge box. Melt, Tap, Deslag and Helmet each make the camera log an event."></iframe></div>
+          <figcaption class="cap">Press Melt, Tap, Deslag or Helmet: the camera logs each one as an event, and See-through shows the coil, lining and yokes inside.</figcaption>
+        </figure>
         <dl>
-          <dt>Problem</dt><dd>Brownfield melt shops record furnace events by hand, if at all, so there is no reliable time for when a heat started, tapped or was deslagged.</dd>
-          <dt>What I built</dt><dd>Cameras over the furnaces feed edge inference. Detection and tracking run per stream, and a debounce step turns noisy frames into one timestamped event — heat start, tapping, deslagging — with a short clip as evidence.</dd>
-          <dt>What changed</dt><dd>Over 95% accuracy on compliance detection, and false triggers under 3% on production streams.</dd>
+          <dt>Problem</dt><dd>Brownfield melt shops record furnace events by hand, if at all, so there is no reliable time for when a heat started, tapped or was deslagged, or for who was standing by the furnace without a helmet.</dd>
+          <dt>What I built</dt><dd>Cameras over the furnaces feed DeepStream 7.1 pipelines in C++ on Jetson Orin. Detection and tracking run per RTSP stream, and a debounce step turns noisy frames into one timestamped event (heat start, tapping, deslagging, pouring, moulding, PPE) with a short clip as evidence. A lot of the work is in the cameras themselves: glare, exposure, and where they point.</dd>
+          <dt>What changed</dt><dd>Over 95% accuracy on compliance detection, and false triggers under 3% on production streams, across several foundry sites.</dd>
         </dl>
       </article>
       <article class="note" id="note-edge">
         <h3>Shipping models to a fleet of edge boxes</h3>
-        <p class="tag">Jetson Orin · TensorRT · rollback</p>
+        <p class="tag">Rust · Docker · TensorRT · rollback</p>
         <ol class="steps" aria-label="Build, review, activate, health check, and an automatic rollback"><li><span>build</span></li><li><span>review</span></li><li><span>activate</span></li><li><span>health check</span></li><li class="hot"><span>rollback</span></li></ol>
+        
         <dl>
           <dt>Problem</dt><dd>Models have to reach edge boxes at five plants with nobody from the team on site, and a bad build must not take a camera down.</dd>
-          <dt>What I built</dt><dd>A review-gated deploy path to Jetson Orin boxes at five plants: the model is built into a TensorRT engine, activated, and watched by a health check that rolls it back on its own if it fails. The figure above plays this out.</dd>
+          <dt>What I built</dt><dd>A fleet system written in Rust: each box reports a heartbeat, and an operator desktop app deploys, watches and rolls back. Releases are declared as a desired state, append-only, with every Docker image pinned by digest, so any box can be put back exactly as it was. Access goes through Tailscale policies. The model is built into a TensorRT engine on the box and a health check decides whether it stays. The figure at the top of the page plays this out.</dd>
           <dt>What changed</dt><dd>Test to production went from about 3 days to 1, and a faulty build rolls itself back.</dd>
         </dl>
       </article>
       <article class="note" id="note-assistant">
         <h3>A plant assistant that reads live data</h3>
-        <p class="tag">MCP · tool calling · governance</p>
-        <ol class="steps" aria-label="A question becomes a plan, governed tool calls over seven data sources, a check, and an answer with links"><li><span>question</span></li><li><span>plan</span></li><li class="hot"><span>7 sources</span></li><li><span>check</span></li><li><span>answer + links</span></li></ol>
+        <p class="tag">MCP · tool calling · evals · isolation</p>
+        <ol class="steps" aria-label="A question becomes a plan, governed tool calls, a check, and an answer with its sources"><li><span>question</span></li><li><span>plan</span></li><li class="hot"><span>tool calls</span></li><li><span>check</span></li><li><span>answer + sources</span></li></ol>
+        <figure class="bench bench--note">
+          <div class="bench__frame"><iframe data-lazy="figure/rack.html" title="A tablet, a router and an MCP server on a rack above seven data drawers, each with a cartridge per company. Ask a question to watch the tool calls open the right drawers; ask for another company's data and it is refused."></iframe></div>
+          <figcaption class="cap">Ask a question and watch the server open only the drawers it needs. Switch company, or ask for someone else's data, and the lock holds. The drawers stand in for the data sources.</figcaption>
+        </figure>
         <dl>
-          <dt>Problem</dt><dd>The answers people need sit across seven data sources, from ERP to chemistry, and each one needs someone who knows where to look.</dd>
-          <dt>What I built</dt><dd>An MCP server with governed tool calling over those seven data sources, so a plain question becomes scoped queries and an answer that links back to its sources.</dd>
+          <dt>Problem</dt><dd>The answers people need sit across seven data sources, from ERP to chemistry, and each one needs someone who knows where to look. Each company must only ever see its own data.</dd>
+          <dt>What I built</dt><dd>A hosted MCP server on Cloud Run with governed tool calling over Postgres, MongoDB and furnace telemetry. Queries follow strict schemas, every company's data is isolated, and grounding tests plus an eval harness grade the agent's foundry answers before a change ships. The same agents answer read-only questions over Telegram, WhatsApp and an Android app.</dd>
           <dt>What changed</dt><dd>Used by 100+ people across foundry deployments.</dd>
         </dl>
       </article>
       <article class="note" id="note-optimizer">
         <h3>Charge mix and production planning</h3>
-        <p class="tag">MILP · optimization · planning</p>
+        <p class="tag">LP / MILP · AMPL · planning</p>
         <ol class="steps" aria-label="Chemistry window, stock and furnace capacity feed a MILP that returns a charge plan"><li><span>chemistry</span></li><li><span>stock</span></li><li><span>capacity</span></li><li class="hot"><span>MILP</span></li><li><span>charge plan</span></li></ol>
+        
         <dl>
           <dt>Problem</dt><dd>In non-digitized foundries, the charge mix and the melt plan are worked out by hand.</dd>
-          <dt>What I built</dt><dd>A MILP charge-mix optimizer that respects the grade's chemistry window and what is in stock, and a multi-stage planner for production on top of it.</dd>
+          <dt>What I built</dt><dd>A MILP charge-mix optimizer that respects the grade's chemistry window and what is in stock, a multi-stage planner for production on top of it, and LP models in AMPL for steel chemistry.</dd>
           <dt>What changed</dt><dd>2–5% lower melt cost and 5–8% more effective capacity, with better on-time-in-full delivery.</dd>
         </dl>
       </article>
+      </div>
+      <div class="col" style="margin-top:40px">
+        <h3 class="sub">Other work, shorter</h3>
+        <ul class="list"><li><b>Camera placement from phone photos.</b> A zone is photographed on a phone, rebuilt in 3D (COLMAP, Gaussian splats), and the CCTV cameras are planned in the model.</li><li><b>Casting simulation through an agent.</b> An MCP server that lets an agent set up and run OpenFOAM casting simulations: gating and defect prediction.</li><li><b>Labelling tools.</b> A desktop auto-annotation app and a dataset quality checker for plant footage.</li><li><b>Small tools that stuck.</b> A WhatsApp casting-defect bot, production reports from chat exports, weekly KPIs turned into narrated videos, scrap-price forecasting, microstructure image analysis.</li></ul>
+      </div>
+    </section>
+
+    <section class="sec" id="skills" aria-labelledby="skills-h">
+      <div class="col">
+        <span class="label">Skills</span>
+        <h2 id="skills-h">What I reach for</h2>
+        <ul class="list time skills"><li><span class="date">Vision</span><p>Detection (YOLO family, RT-DETR, a small custom detector), segmentation (SAM 2.1, SAM 3.1), open-vocabulary detection (YOLO-World, YOLOE), pose, tracking, and event logic from video.</p></li><li><span class="date">Video and self-supervised</span><p>DINOv3, VideoMAE and V-JEPA 2.1, compared on a pre-registered harness: pass and kill thresholds fixed before any result.</p></li><li><span class="date">Edge</span><p>Jetson Orin, DeepStream 7.1 in C++, GStreamer, RTSP, TensorRT, camera tuning, and kernel-level crash debugging on Jetson.</p></li><li><span class="date">Fleet and MLOps</span><p>A Rust fleet system with deploy, rollback and heartbeats; desired-state releases with digest-pinned Docker images; Tailscale access policies.</p></li><li><span class="date">Cloud training</span><p>Google Vertex AI, AWS SageMaker, Cloud Run.</p></li><li><span class="date">LLMs and agents</span><p>MCP servers in Python and TypeScript, natural-language-to-query agents over PostgreSQL and MongoDB with strict schemas and grounding tests, eval harnesses, multi-tenant isolation.</p></li><li><span class="date">Optimisation and simulation</span><p>LP and MILP (AMPL) for chemistry and planning, OpenFOAM casting simulation, formal checks in TLA+.</p></li><li><span class="date">Data tooling</span><p>A desktop auto-annotation app (PyQt), concept-card prompts for SAM 3 on industrial footage, a dataset quality checker.</p></li><li><span class="date">Languages and stack</span><p>Python first; Rust, TypeScript, C++, some Go and Dart; FastAPI, Streamlit, React, Flutter, React Native, Docker, three.js, Remotion, Manim.</p></li></ul>
       </div>
     </section>
 
@@ -108,7 +131,7 @@
         <span class="label">Timeline</span>
         <h2 id="timeline-h">Where I’ve worked and studied</h2>
         <ul class="list time">
-          <li><span class="date">2021 – now</span><div><b>NowPurchase</b> · Principal Engineer, AI<p>I lead AI engineering and mentor the team. Lifted spectrometer quality models from 75% to 95% accuracy.</p></div></li>
+          <li><span class="date">2021 – now</span><div><b>NowPurchase</b> · Principal Engineer, AI<p>I lead AI engineering and mentor the team across vision, edge, agents and R&amp;D. Lifted spectrometer quality models from 75% to 95% accuracy.</p></div></li>
           <li><span class="date">2019 – 2021</span><div><b>IIT Kharagpur</b> · M.Tech<p>Metallurgical and Materials Engineering, CGPA 8.63 of 10.</p></div></li>
           <li><span class="date">2018 – 2019</span><div><b>Bharat Forge</b> · Graduate Engineer Trainee<p>Forging shop floor operations.</p></div></li>
           <li><span class="date">2014 – 2018</span><div><b>PSG College of Technology</b> · B.E.<p>Metallurgical Engineering, CGPA 8.93 of 10.</p></div></li>
@@ -122,10 +145,36 @@
         <span class="label">Papers and code</span>
         <h2 id="papers-h">What I’ve written down</h2>
         <ul class="list time">
+          <li><span class="date">AFS 2027</span><div><b>AI on the casting line</b><p>In progress.</p></div></li>
           <li><span class="date">WFC 2026</span><div><b>Event detection for melt-to-mould analytics</b><p>Computer vision in brownfield foundries.</p></div></li>
           <li><span class="date">WFC Hannover</span><div><b>Feedback-driven charge optimization</b><p>For non-digitized foundries; top 10 globally.</p></div></li>
           <li><span class="date">IFJ</span><div><b>ML and game theory for furnace energy</b><p>Induction furnace melting, in the Indian Foundry Journal.</p></div></li>
-          <li><span class="date">GitHub</span><div><b><a href="https://github.com/Monishkumarvr/agent-history-mcp">agent-history-mcp</a></b> and <b><a href="https://github.com/Monishkumarvr/pc-watch">pc-watch</a></b><p>Open-source tools on GitHub.</p></div></li>
+        </ul>
+        <h3 class="sub" style="margin-top:36px">Open source</h3>
+        <ul class="list time">
+          <li><span class="date">MCP · CLI</span><div><b><a href="https://github.com/Monishkumarvr/agent-history-mcp">agent-history-mcp</a></b><p>Indexes session history from Claude Code, Codex, Gemini CLI, OpenCode and Cursor, writes handoff briefs and checkpoints, and turns repeated workflows into skills.</p></div></li>
+          <li><span class="date">Skills</span><div><b><a href="https://github.com/Monishkumarvr/myskills">myskills</a></b><p>About twenty agent skills from real edge-AI work: Jetson deploy and preflight, TensorRT, a DeepStream module generator, Vertex and SageMaker training, quality gates.</p></div></li>
+          <li><span class="date">Tauri · Rust</span><div><b><a href="https://github.com/Monishkumarvr/agent-watch">agent-watch</a></b><p>A desktop app that shows how much Claude Code and Codex usage is left.</p></div></li>
+          <li><span class="date">Rust · TUI</span><div><b><a href="https://github.com/Monishkumarvr/pc-watch">pc-watch</a></b><p>Audits a Windows dev machine from the terminal.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="fun" aria-labelledby="fun-h">
+      <div class="col">
+        <span class="label" id="fun-h">Built for fun and learning</span>
+        <ul class="shelf"><li><b>Fruit flies at Monza</b><p>Fly brains from a real connectome, driving F1 cars round Monza.</p></li><li><b>DINO from first principles</b><p>An interactive textbook that builds DINO up step by step.</p></li><li><b>From-scratch lessons</b><p>CV, deep learning, LLMs and VLMs, with live maths and Manim animations.</p></li><li><b>A mystery micro-drama</b><p>A vertical series made with Remotion and text-to-speech.</p></li><li><b>A world sim</b><p>Population and economy, played forward.</p></li><li><b>A doodle diary</b><p>React Native, with an encrypted vault.</p></li><li><b>A solar system clock</b><p>An always-on display for Android.</p></li></ul>
+      </div>
+    </section>
+
+    <section class="sec" id="how" aria-labelledby="how-h">
+      <div class="col">
+        <span class="label" id="how-h">How I work</span>
+        <ul class="list">
+          <li>I explain things plainly: define the jargon, show a small example, say why.</li>
+          <li>I keep code lean. Reuse before writing, and no abstractions for a future that may not come.</li>
+          <li>I trust pre-registered evals and real checks over “it looks right”.</li>
+          <li>When I do something twice, I turn it into a skill or an MCP tool.</li>
         </ul>
       </div>
     </section>
@@ -151,9 +200,18 @@
   </main>
 
   <footer class="foot">
-    <p>© 2026 Monish Kumar V R. The figure is made with Colorfigures (MIT). Product names and logos are trademarks of their owners.</p>
+    <p>© 2026 Monish Kumar V R. The figures are made with Colorfigures (MIT). Product names and logos are trademarks of their owners.</p>
   </footer>
 </div>
-<script>addEventListener('load',()=>{const f=document.querySelector('iframe[data-src]');const go=()=>f.src=f.dataset.src;'requestIdleCallback' in window?requestIdleCallback(go,{timeout:1200}):setTimeout(go,300)})</script>
+<script>
+addEventListener('load', () => {
+  const f = document.querySelector('iframe[data-src]'), go = () => f.src = f.dataset.src;
+  'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 300);
+  const lazy = document.querySelectorAll('iframe[data-lazy]');
+  if (!('IntersectionObserver' in window)) { lazy.forEach(x => x.src = x.dataset.lazy); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.lazy; io.unobserve(e.target); } }), { rootMargin: '600px 0px' });
+  lazy.forEach(x => io.observe(x));
+});
+</script>
 </body>
 </html>

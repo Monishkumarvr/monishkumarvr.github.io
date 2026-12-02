@@ -24,18 +24,6 @@
     "markUrl": "https://isocpp.org/"
   },
   {
-    "file": "dart.svg",
-    "icon": "logos:dart",
-    "name": "Dart",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://dart.dev/"
-  },
-  {
     "file": "docker.svg",
     "icon": "logos:docker-icon",
     "name": "Docker",
@@ -58,30 +46,6 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://fastapi.tiangolo.com/"
-  },
-  {
-    "file": "flutter.svg",
-    "icon": "logos:flutter-icon",
-    "name": "Flutter",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://flutter.dev"
-  },
-  {
-    "file": "go.svg",
-    "icon": "logos:go",
-    "name": "Go",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://golang.org/"
   },
   {
     "file": "google-cloud-run.svg",
@@ -238,18 +202,6 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.qt.io/"
-  },
-  {
-    "file": "react.svg",
-    "icon": "logos:react",
-    "name": "React",
-    "kind": "colour",
-    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
-    "author": "Gil Barbara",
-    "licence": "CC0-1.0",
-    "url": "https://github.com/gilbarbara/logos",
-    "trademark": true,
-    "markUrl": "https://facebook.github.io/react/"
   },
   {
     "file": "rust.svg",

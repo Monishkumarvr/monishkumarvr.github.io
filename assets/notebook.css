@@ -53,8 +53,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .sec h2 { font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
 .sec > .col > p + p { margin-top: 14px; }
 
-.list li { padding: 14px 0; border-top: 1px solid var(--line); }
-.list li:last-child { border-bottom: 1px solid var(--line); }
+.list > li { padding: 14px 0; border-top: 1px solid var(--line); }
+.list > li:last-child { border-bottom: 1px solid var(--line); }
 .list b { font-weight: 500; }
 .list p { color: var(--soft); }
 
@@ -73,7 +73,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .note dd { color: var(--soft); }
 
 /* timeline */
-.time li { display: grid; grid-template-columns: 130px 1fr; gap: 4px 20px; }
+.time > li { display: grid; grid-template-columns: 130px 1fr; gap: 4px 20px; }
 .date { color: var(--muted); padding-top: 4px; }
 
 .foot { margin-top: 96px; padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -84,7 +84,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 /* figures inside case notes, sub-headings, skills, the fun shelf */
 .bench--note { margin: 4px 0 28px; }
 .sub { font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; }
-.skills li { grid-template-columns: 200px 1fr; }
+.skills > li { grid-template-columns: 200px 1fr; }
 .skills .date { color: var(--ink); }
 .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .shelf li { padding: 14px 0; border-top: 1px solid var(--line); }
@@ -105,15 +105,22 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   .note--fig .bench__frame { aspect-ratio: 16 / 10; }
 }
 
+/* tool logos in the skills rows */
+.logos { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.logos li { width: 34px; height: 34px; display: grid; place-items: center; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; }
+.logos li.wide { width: 46px; }
+.logos img { width: 22px; height: 22px; object-fit: contain; }
+.logos li.wide img { width: 34px; }
+
 @media (max-width: 640px) {
   :root { --gut: 20px; }
   body { font-size: 17px; }
   .intro { padding: 56px 0 28px; }
   .bench__frame { aspect-ratio: 4 / 5; }
   .sec { padding-top: 56px; }
-  .note dl, .time li { grid-template-columns: 1fr; gap: 2px; }
+  .note dl, .time > li { grid-template-columns: 1fr; gap: 2px; }
   .note dd + dt { margin-top: 12px; }
-  .skills li { grid-template-columns: 1fr; }
+  .skills > li { grid-template-columns: 1fr; }
   .shelf { grid-template-columns: 1fr; }
   .note--fig .bench__frame { aspect-ratio: 4 / 5; }
 }
